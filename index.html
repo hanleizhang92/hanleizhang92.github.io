@@ -40,7 +40,7 @@ b,strong{font-weight:600}
 
 /* ---- sidebar ---- */
 .side{position:sticky;top:48px;align-self:start;text-align:center}
-.avatar{width:168px;height:168px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:linear-gradient(145deg,#eef2f7,#dde5ef);color:#2b3440;font-size:52px;font-weight:600;letter-spacing:-.02em;border:1px solid var(--rule)}
+.avatar{width:168px;height:168px;border-radius:50%;margin:0 auto 22px;object-fit:cover;border:1px solid var(--rule);background:var(--tint)}
 .side h1{font-size:25px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .side .role{margin-top:8px;font-size:15.5px;color:var(--ink)}
 .side .focus{font-size:14px;color:var(--muted);margin-top:2px}
@@ -107,7 +107,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
 }
 @media (max-width:560px){
   .page{padding:32px 20px 40px}
-  .avatar{width:128px;height:128px;font-size:40px}
+  .avatar{width:136px;height:136px}
   .entry{grid-template-columns:1fr;gap:12px}
   .thumb{max-width:360px}
   .news li{grid-template-columns:1fr;gap:0}
@@ -123,11 +123,11 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
 
 <!-- ================= SIDEBAR ================= -->
 <aside class="side">
-  <div class="avatar" aria-hidden="true">HZ</div>
+  <img class="avatar" src="images/avatar.jpg" alt="Hanlei Zhang" width="400" height="400">
   <h1>Hanlei Zhang, Ph.D.</h1>
   <div class="role">AI / ML Engineer</div>
   <div class="focus">Computer Vision · XAI · LLM Agents</div>
-  <div class="org">Senior / Staff Engineer, Sandisk<br>San Francisco Bay Area</div>
+  <div class="org">Staff Engineer, Sandisk<br>San Francisco Bay Area</div>
   <a class="mail" href="mailto:hzhang92@binghamton.edu">hzhang92@binghamton.edu</a>
   <div class="icons">
     <a href="https://scholar.google.com/citations?user=nZpBEMcAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-6 9.18v3.5C6 18 8.69 20 12 20s6-2 6-4.32v-3.5L12 15.5l-6-3.32z"/></svg></a>
@@ -145,7 +145,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
   <section id="about">
     <h2>About Me</h2>
     <p>I&rsquo;m an AI/ML engineer who builds production AI software end to end: models, data pipelines, services and the tools people use every day. I focus on <b>computer vision</b>, <b>explainable AI</b> and <b>multi-agent LLM systems</b>, currently applied to semiconductor manufacturing, where images are noisy, labels are scarce and errors are measured in fractions of a nanometer.</p>
-    <p>I&rsquo;m a Senior / Staff Engineer at Sandisk and take graduate computer science courses at Arizona State University.</p>
+    <p>I&rsquo;m a Staff Engineer at Sandisk and take graduate computer science courses at Arizona State University.</p>
   </section>
 
   <section>
@@ -291,7 +291,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
   <section id="experience">
     <h2>Experience</h2>
     <ul class="cv">
-      <li><span><b>Senior / Staff Engineer</b>, Sandisk (formerly Western Digital)</span><span class="y">2024 &ndash; now</span></li>
+      <li><span><b>Staff Engineer</b>, Sandisk (formerly Western Digital)</span><span class="y">2024 &ndash; now</span></li>
       <li><span><b>Senior Process Engineer</b>, TDK Headway Technologies</span><span class="y">2022 &ndash; 2024</span></li>
       <li><span><b>Research Scientist &amp; PI</b>, Missouri S&amp;T, Univ. of Pittsburgh, PNNL and others</span><span class="y">2019 &ndash; 2022</span></li>
     </ul>
