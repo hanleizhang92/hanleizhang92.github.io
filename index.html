@@ -3,619 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hanlei Zhang | AI / ML Software Engineer</title>
-<meta name="description" content="Hanlei Zhang builds production AI: computer vision, explainable AI and multi-agent LLM systems that turn sub-nanometer microscopy and manufacturing data into automated decisions.">
-<meta property="og:title" content="Hanlei Zhang, PhD | Applied ML Engineer">
-<meta property="og:description" content="Production computer vision, explainable AI and multi-agent LLM systems, with deep semiconductor domain expertise.">
+<title>Hanlei Zhang | AI / ML Engineer</title>
+<meta name="description" content="Hanlei Zhang is an AI/ML engineer building production computer vision, explainable AI and multi-agent LLM systems.">
+<meta property="og:title" content="Hanlei Zhang | AI / ML Engineer">
+<meta property="og:description" content="Production computer vision, explainable AI and multi-agent LLM systems.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23111'%3EHZ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23eef2f7'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='24' fill='%231f2937'%3EHZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /*
-  VOICE   quiet, rigorous, confident: a published paper, not a landing page
-  IDEA    the homepage reads like a journal article: title block, abstract, numbered sections, figures, tables, references
-  PICTURE Figure 1 is a live instance-segmentation run on a noisy microscopy field
-  COLOUR  white paper, near-black ink, one academic link blue
-  TYPE    Source Serif 4 for text, Inter for small labels, JetBrains Mono for code
+  VOICE   minimal academic homepage: calm, factual, confident
+  IDEA    left sidebar profile card, right column of short sections
+  PICTURE project thumbnails, the AGIM one a live segmentation animation
+  COLOUR  white, near-black ink, one link blue, small green/blue badges
+  TYPE    Inter throughout, JetBrains Mono for tiny technical labels
 */
 :root{
-  --paper:#ffffff;
-  --ink:#16181d;
-  --ink-2:#3d424b;
-  --muted:#6a707b;
-  --rule:#e3e5e8;
-  --rule-2:#c9cdd3;
-  --tint:#f6f7f9;
-  --blue:#1a5fb4;
-  --blue-soft:#e8f0fb;
-  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#ffffff; --ink:#1f2328; --ink-2:#424a53; --muted:#6e7781;
+  --rule:#e6e8eb; --tint:#f6f8fa; --blue:#0969da; --blue-soft:#ddf4ff;
+  --green:#1a7f37; --green-soft:#dafbe1;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-  --w:1080px;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:clip;font-optical-sizing:auto}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--blue);text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:3px}
+a:hover{text-decoration:underline;text-underline-offset:2px}
 img{max-width:100%;height:auto;display:block}
-::selection{background:#d6e4f7}
-.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
-.narrow{max-width:760px}
+b,strong{font-weight:600}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-.nav.scrolled{border-bottom-color:var(--rule)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
-.nav .me{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink)}
-.nav .me:hover{text-decoration:none}
-.nav nav{display:flex;gap:22px;font-family:var(--sans);font-size:13.5px;overflow-x:auto;scrollbar-width:none}
-.nav nav a{color:var(--muted);white-space:nowrap;flex:none}
-.nav nav a:hover{color:var(--ink);text-decoration:none}
+.page{max-width:1120px;margin:0 auto;padding:64px 32px 48px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:64px}
 
-/* title block */
-.titleblock{text-align:center;padding:72px 0 40px;border-bottom:1px solid var(--rule)}
-.kicker{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
-h1{font-weight:600;font-size:clamp(38px,5.2vw,56px);line-height:1.08;letter-spacing:-.015em;margin:16px auto 14px;max-width:900px;text-wrap:balance}
-.subtitle{font-size:clamp(19px,2vw,22px);color:var(--ink-2);font-style:italic;max-width:780px;margin:0 auto;text-wrap:balance}
-.author{margin-top:30px;font-size:19px}
-.author b{font-weight:600}
-.affil{font-size:15px;color:var(--muted);margin-top:4px}
-.affil sup{font-size:10px}
-.links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-family:var(--sans);font-size:14px}
-.links span{color:var(--muted)}
+/* ---- sidebar ---- */
+.side{position:sticky;top:48px;align-self:start;text-align:center}
+.avatar{width:168px;height:168px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:linear-gradient(145deg,#eef2f7,#dde5ef);color:#2b3440;font-size:52px;font-weight:600;letter-spacing:-.02em;border:1px solid var(--rule)}
+.side h1{font-size:25px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.side .role{margin-top:8px;font-size:15.5px;color:var(--ink)}
+.side .focus{font-size:14px;color:var(--muted);margin-top:2px}
+.side .org{font-size:14.5px;color:var(--ink-2);margin-top:12px;line-height:1.5}
+.side .mail{display:inline-block;margin-top:12px;font-size:14px}
+.icons{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.icons a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule);color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
+.icons a:hover{background:var(--tint);color:var(--blue);border-color:#c9d1d9;text-decoration:none}
+.icons svg{width:17px;height:17px}
+.side nav{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:4px;font-size:14px}
+.side nav a{color:var(--muted)}
+.side nav a:hover{color:var(--blue)}
 
-/* abstract + fig 1 */
-.lead{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:44px 0 20px;align-items:start}
-.abstract h2{font-size:15px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;margin-bottom:10px}
-.abstract p{font-size:17.5px;color:var(--ink-2)}
-.abstract p+p{margin-top:12px}
-.keywords{margin-top:18px;font-size:15px;color:var(--ink-2)}
-.keywords b{font-weight:600}
+/* ---- main ---- */
+main section{margin-bottom:44px}
+main h2{font-size:21px;font-weight:700;letter-spacing:-.01em;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+main p{color:var(--ink-2)}
+main p+p{margin-top:12px}
+ul.plain{padding-left:20px;color:var(--ink-2)}
+ul.plain li{margin:6px 0}
+ul.plain li::marker{color:#b1b8c0}
 
-figure{margin:0}
-figcaption{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:12px}
-figcaption b{font-weight:600;color:var(--ink)}
-.frame{border:1px solid var(--rule-2);border-radius:4px;overflow:hidden;background:#0d0f12;position:relative}
-.stage{position:relative;aspect-ratio:4/3}
-#seg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule-2);background:var(--paper)}
-.hud div{padding:9px 12px;border-right:1px solid var(--rule)}
-.hud div:last-child{border-right:none}
-.hud small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
-.hud b{font-family:var(--mono);font-weight:500;font-size:14px;white-space:nowrap}
-.panel-tag{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:3px}
+.news{list-style:none}
+.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:6px 0;color:var(--ink-2)}
+.news .d{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* booktabs tables */
-table{width:100%;border-collapse:collapse;font-size:16px}
-.booktabs{border-top:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink)}
-.booktabs thead th{border-bottom:.8px solid var(--ink);font-weight:600;text-align:left;padding:9px 10px;font-size:15px}
-.booktabs td{padding:8px 10px;vertical-align:top;border-bottom:1px solid var(--rule)}
-.booktabs tbody tr:last-child td{border-bottom:none}
-.booktabs .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.booktabs .best{font-weight:600}
-.tcap{font-size:15px;color:var(--ink-2);margin-bottom:10px;line-height:1.5}
-.tcap b{color:var(--ink)}
-.tablewrap{overflow-x:auto}
+/* project / publication entries */
+.entry{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.entry:last-child{border-bottom:none}
+.thumb{position:relative;aspect-ratio:3/2;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--tint)}
+.thumb.dark{background:#111418;border-color:#2a2f36}
+.thumb canvas,.thumb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.lab{margin-bottom:4px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:4px;line-height:1.6}
+.badge.prod{background:var(--green-soft);color:var(--green)}
+.badge.ip{background:var(--blue-soft);color:#0550ae}
+.badge.pub{background:#fff8c5;color:#7d4e00}
+.entry h3{font-size:16.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+.entry .desc{font-size:15px;color:var(--ink-2);margin-top:4px;line-height:1.6}
+.entry .au{font-size:14.5px;color:var(--ink-2);margin-top:4px}
+.entry .ven{font-size:14.5px;color:var(--muted);font-style:italic}
+.kv{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.kv b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tags span{font-size:12px;color:var(--ink-2);background:var(--tint);border:1px solid var(--rule);padding:1px 7px;border-radius:999px}
+.more{font-size:14.5px;color:var(--ink-2);margin-top:12px}
 
-/* sections */
-section{padding:72px 0 0}
-section>.sec>.body>h2.s{padding-bottom:12px;border-bottom:1px solid var(--rule)}
-.sec{display:block}
-.sec-label{display:none}
-h2.s{font-size:clamp(28px,3vw,34px);font-weight:600;line-height:1.15;letter-spacing:-.01em;margin-bottom:18px}
-h2.s .n{color:var(--muted);font-weight:400;margin-right:14px}
-h3{font-size:23px;font-weight:600;line-height:1.25;margin:44px 0 6px;letter-spacing:-.005em}
-h3 .n{color:var(--muted);font-weight:400;margin-right:10px}
-.status{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-bottom:14px}
-.status .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--rule-2)}
-.status .dot.live{background:#2f9e44}
-p{margin:0 0 14px}
-.body p{color:var(--ink-2)}
-.body ul{margin:4px 0 16px 0;padding-left:22px;color:var(--ink-2)}
-.body li{margin:6px 0;padding-left:4px}
-.body li::marker{color:var(--muted)}
-.cite{font-size:.82em;vertical-align:super;line-height:0}
-.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:start;margin-top:14px}
-.metrics-inline{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule-2);margin:18px 0 18px}
-.metrics-inline div{padding:12px 12px 12px 0}
-.metrics-inline b{font-size:26px;font-weight:600;display:block;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.metrics-inline span{font-size:14px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
-.tools{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:4px}
-.tools b{font-weight:500;color:var(--ink-2)}
-.figpair{display:grid;gap:18px}
-.figpair .frame{background:#fff}
+.skills{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 16px;font-size:15px}
+.skills dt{font-weight:600;color:var(--ink)}
+.skills dd{color:var(--ink-2)}
 
-/* pipeline figure */
-.diagram{border:1px solid var(--rule-2);border-radius:4px;padding:20px;background:var(--paper)}
-.pipe{display:grid;gap:0}
-.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;position:relative;padding:10px 0}
-.step::before{content:"";position:absolute;left:10px;top:24px;bottom:-12px;width:1px;background:var(--rule-2)}
-.step:last-child::before{display:none}
-.step i{width:11px;height:11px;border-radius:50%;border:1.6px solid var(--ink);background:var(--paper);margin:6px 0 0 5px;position:relative;z-index:1}
-.step.x i{background:var(--blue);border-color:var(--blue)}
-.step b{font-family:var(--sans);font-size:14px;font-weight:600;display:block}
-.step span{font-family:var(--sans);font-size:13px;color:var(--muted);display:block}
-.step em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;padding-top:2px}
-.bars{display:grid;gap:7px;margin-top:10px}
-.bar{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--ink-2)}
-.track{height:9px;background:var(--tint);border:1px solid var(--rule)}
-.fill{height:100%;width:0;background:var(--blue);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
-.note{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:6px}
+.cv{list-style:none}
+.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:7px 0;color:var(--ink-2)}
+.cv li b{color:var(--ink)}
+.cv .y{color:var(--muted);font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* agents figure */
-.agents{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ag{border:1px solid var(--rule-2);padding:10px 12px;font-family:var(--sans);background:var(--paper)}
-.ag small{font-size:11.5px;color:var(--muted);display:block}
-.ag b{font-size:14px;font-weight:600;display:block;margin-top:1px}
-.ag span{font-size:12.5px;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
-.ag.core,.ag.out{grid-column:1/-1;text-align:center}
-.ag.core{border-color:var(--ink);border-width:1.4px}
-.ag.out{background:var(--blue-soft);border-color:#b9cfee}
-.arrowdown{grid-column:1/-1;text-align:center;font-family:var(--sans);color:var(--muted);font-size:13px;line-height:1}
+footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
-
-/* architecture figure */
-.arch{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;border:1px solid var(--rule-2);border-radius:4px;padding:16px;font-family:var(--sans)}
-.layers{display:grid;gap:8px}
-.layer{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--rule);padding:10px 12px;background:var(--paper)}
-.layer.hl{border-color:#b9cfee;background:var(--blue-soft)}
-.ln{font-size:13.5px;font-weight:600;color:var(--ink)}
-.lc{display:flex;flex-wrap:wrap;gap:6px}
-.lc span{font-size:12.5px;color:var(--ink-2);border:1px solid var(--rule-2);padding:3px 8px;border-radius:3px;background:var(--paper);white-space:nowrap}
-.qa{border:1.4px solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:center}
-.qa b{font-size:13.5px;font-weight:600}
-.qa span{font-size:12.5px;color:var(--ink-2)}
-@media (max-width:640px){.arch{grid-template-columns:1fr}.layer{grid-template-columns:1fr;gap:6px}.lc span{white-space:normal}}
-
-/* code listing */
-.listing{border:1px solid var(--rule-2);border-radius:4px;background:var(--tint);padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;color:#2b2f36;overflow-x:auto;white-space:pre}
-.listing .c{color:#8a909a}.listing .k{color:#8f2d9c}.listing .f{color:var(--blue)}.listing .s{color:#2f7d32}.listing .m{color:#b35c00}
-
-/* stack table */
-.stack td:first-child{font-weight:600;white-space:nowrap;width:210px;color:var(--ink)}
-.stack td{color:var(--ink-2);font-size:16px}
-
-/* CV */
-.cv{border-top:1.6px solid var(--ink)}
-h2.s+.cv{border-top:none}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:28px;padding:18px 0;border-bottom:1px solid var(--rule)}
-.row .yr{font-family:var(--sans);font-size:13.5px;color:var(--muted);padding-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.row h4{font-size:19px;font-weight:600;line-height:1.3}
-.row .org{font-style:italic;color:var(--ink-2);font-size:16.5px}
-.row p{font-size:16px;color:var(--ink-2);margin:8px 0 0}
-.row ul{margin:6px 0 0;padding-left:20px;font-size:16px;color:var(--ink-2)}
-.row li{margin:5px 0}
-.row .loc{font-family:var(--sans);font-size:13px;color:var(--muted);padding-top:4px;white-space:nowrap}
-
-/* references */
-.refs{list-style:none;counter-reset:r}
-.refs li{counter-increment:r;display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;padding:10px 0;font-size:16.5px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
-.refs li::before{content:"[" counter(r) "]";color:var(--muted);font-variant-numeric:tabular-nums}
-.refs b{color:var(--ink);font-weight:600}
-.refs i{color:var(--ink)}
-.stats{display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--sans);font-size:14px;color:var(--muted);margin:6px 0 18px}
-.stats b{color:var(--ink);font-weight:600;font-size:15px}
-
-.body .honors{list-style:none;padding-left:0;margin-top:4px}
-.body .honors li{padding-left:0}
-.honors li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:16.5px;color:var(--ink-2)}
-.honors li span:first-child{font-family:var(--sans);font-size:13.5px;color:var(--muted);padding-top:3px}
-.honors b{color:var(--ink);font-weight:600}
-
-.contact{margin-top:72px;padding:40px 0 0;border-top:1.6px solid var(--ink)}
-.contact h2{font-size:clamp(26px,3vw,32px);font-weight:600;line-height:1.2}
-.contact p{color:var(--ink-2);margin-top:10px;max-width:620px}
-.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.contact-grid a,.contact-grid div{padding:16px 16px 16px 0;font-family:var(--sans)}
-.contact-grid small{display:block;font-size:12px;color:var(--muted)}
-.contact-grid b{display:block;font-weight:500;font-size:15px;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
-.contact-grid a:hover{text-decoration:none}
-.contact-grid a:hover b{color:var(--blue)}
-
-footer{margin-top:64px;padding:26px 0 40px;border-top:1px solid var(--rule);font-family:var(--sans);font-size:13px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-@media (max-width:980px){
-  .lead,.split{grid-template-columns:1fr;gap:30px}
-  .sec{grid-template-columns:1fr;gap:6px}
-  .sec-label{position:static;padding-top:0}
+@media (max-width:860px){
+  .page{grid-template-columns:1fr;gap:36px;padding-top:40px}
+  .side{position:static}
+  .side nav{display:none}
 }
-@media (max-width:640px){
-  body{font-size:17px}
-  .wrap{padding:0 20px}
-  .nav nav{gap:16px}
-  .nav .me{display:none}
-  .titleblock{padding:44px 0 30px}
-  .abstract p{text-align:left}
-  .metrics-inline b{font-size:21px}
-  .agents{grid-template-columns:1fr}
-  .row{grid-template-columns:1fr;gap:2px}
-  .row .loc{display:none}
-  .stack td:first-child{white-space:normal;width:auto}
-  .stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--rule)}
-  .stack td{border:0;padding:2px 0}
-  .stack tbody tr:last-child{border-bottom:none}
-  .honors li{grid-template-columns:1fr;gap:0}
-  .contact-grid{grid-template-columns:1fr 1fr}
-  .hud b{font-size:12.5px}
-  .bar{grid-template-columns:92px minmax(0,1fr)}
+@media (max-width:560px){
+  .page{padding:32px 20px 40px}
+  .avatar{width:128px;height:128px;font-size:40px}
+  .entry{grid-template-columns:1fr;gap:12px}
+  .thumb{max-width:360px}
+  .news li{grid-template-columns:1fr;gap:0}
+  .skills{grid-template-columns:1fr;gap:0}
+  .skills dd{margin-bottom:8px}
+  .cv li{grid-template-columns:1fr;gap:0}
 }
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;scroll-behavior:auto!important}
-}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="page">
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="me">Hanlei Zhang</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#approach">Engineering</a>
-      <a href="#stack">Stack</a>
-      <a href="#experience">Experience</a>
-      <a href="#publications">Publications</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<!-- ================= SIDEBAR ================= -->
+<aside class="side">
+  <div class="avatar" aria-hidden="true">HZ</div>
+  <h1>Hanlei Zhang, Ph.D.</h1>
+  <div class="role">AI / ML Engineer</div>
+  <div class="focus">Computer Vision · XAI · LLM Agents</div>
+  <div class="org">Senior / Staff Engineer, Sandisk<br>San Francisco Bay Area</div>
+  <a class="mail" href="mailto:hzhang92@binghamton.edu">hzhang92@binghamton.edu</a>
+  <div class="icons">
+    <a href="https://scholar.google.com/citations?user=nZpBEMcAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-6 9.18v3.5C6 18 8.69 20 12 20s6-2 6-4.32v-3.5L12 15.5l-6-3.32z"/></svg></a>
+    <a href="https://github.com/hanleizhang92" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a href="https://www.linkedin.com/in/hanlei-zhang-6926a5b3/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+    <a href="mailto:hzhang92@binghamton.edu" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
   </div>
-</header>
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#news">News</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+  </nav>
+</aside>
 
-<main id="top">
-<div class="wrap">
+<!-- ================= MAIN ================= -->
+<main>
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I&rsquo;m an AI/ML engineer who builds production AI software end to end: models, data pipelines, services and the tools people use every day. I focus on <b>computer vision</b>, <b>explainable AI</b> and <b>multi-agent LLM systems</b>, currently applied to semiconductor manufacturing, where images are noisy, labels are scarce and errors are measured in fractions of a nanometer.</p>
+    <p>I&rsquo;m a Senior / Staff Engineer at Sandisk and take graduate computer science courses at Arizona State University.</p>
+  </section>
 
-  <!-- ===== Title block ===== -->
-  <div class="titleblock">
-    <div class="kicker">AI / ML software engineering · Computer vision · Explainable AI · LLM agents</div>
-    <h1>Engineering production AI: vision models, explainable ML and LLM agents that ship</h1>
-    <p class="subtitle">End-to-end AI software, from model research to 24/7 services, proven in semiconductor manufacturing</p>
-    <div class="author"><b>Hanlei Zhang</b>, Ph.D.<sup>1,2</sup></div>
-    <div class="affil"><sup>1</sup>AI / ML software engineer, San Francisco Bay Area &nbsp;·&nbsp; <sup>2</sup>Graduate Computer Science, Arizona State University; Ph.D., Binghamton University</div>
-    <div class="links">
-      <a href="mailto:hzhang92@binghamton.edu">hzhang92@binghamton.edu</a><span>·</span>
-      <a href="https://www.linkedin.com/in/hanlei-zhang-6926a5b3/" target="_blank" rel="noopener">LinkedIn</a><span>·</span>
-      <a href="https://scholar.google.com/citations?user=nZpBEMcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><span>·</span>
-      <a href="https://github.com/hanleizhang92" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
+  <section>
+    <h2>Interests</h2>
+    <ul class="plain">
+      <li><b>Computer vision:</b> segmentation, detection and measurement from small, noisy datasets</li>
+      <li><b>Explainable AI:</b> attribution and surrogate models that show why a model works</li>
+      <li><b>LLM agents:</b> multi-agent orchestration with typed contracts and deterministic guardrails</li>
+      <li><b>ML systems:</b> 24/7 services, web apps, testing and observability</li>
+    </ul>
+  </section>
 
-  <!-- ===== Abstract + Figure 1 ===== -->
-  <div class="lead">
-    <div class="abstract">
-      <h2>Abstract</h2>
-      <p>I build AI software end to end: the models, the data pipelines, the services and interfaces around them, and the tests and logs that keep them honest. My work spans instance segmentation and detection, evolutionary search for small-data learning, explainable AI that shows <i>why</i> a model works, and multi-agent LLM systems whose plans are compiled against typed, deterministic constraints before anything runs.</p>
-      <p>These systems run in production around the clock in semiconductor manufacturing, where images are noisy, labels are scarce and errors are measured in fractions of a nanometer. My flagship vision platform cut analysis from 5&ndash;10 minutes to under 0.01 seconds per image and beat human measurement error by about 5&times;, at roughly a tenth of the cost.</p>
-      <p class="keywords"><b>Keywords:</b> computer vision; explainable AI; LLM agents; multi-agent systems; MLOps; software architecture</p>
-    </div>
-    <figure>
-      <div class="frame">
-        <div class="stage"><canvas id="seg" aria-label="Animated illustration: a segmentation model detecting particles in a noisy microscopy image"></canvas><span class="panel-tag">simulated microscopy field</span></div>
-        <div class="hud">
-          <div><small>Instances</small><b id="hudN">0</b></div>
-          <div><small>Mean diameter</small><b id="hudCD">&ndash;</b></div>
-          <div><small>Confidence</small><b id="hudConf">&ndash;</b></div>
-        </div>
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="d">[May 2026]</span><span>Launched an AI SPC assistant in production: natural-language analysis and control charts over 400+ measurement files.</span></li>
+      <li><span class="d">[2026]</span><span>Presented AI agents for process simulation and physics-informed AI at Innovation Bazaar.</span></li>
+      <li><span class="d">[2025]</span><span>AGIM nominated for the FY25 Sandisk Innovation Award (AI/ML) and presented at Innovation Bazaar.</span></li>
+      <li><span class="d">[Sep 2024]</span><span>Posted a paper on deep-learning recognition of noisy STEM images on <a href="https://arxiv.org/abs/2409.16637" target="_blank" rel="noopener">arXiv</a>.</span></li>
+      <li><span class="d">[Aug 2024]</span><span>Joined Advanced Memory Development at Sandisk (then Western Digital).</span></li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Selected Projects</h2>
+
+    <div class="entry">
+      <div class="thumb dark"><canvas id="seg" aria-label="Animated segmentation of particles in a noisy image"></canvas></div>
+      <div>
+        <div class="lab"><span class="badge prod">Production</span></div><h3>AGIM: AI-guided imaging metrology platform</h3>
+        <p class="desc">Built end to end: instance segmentation (Detectron2, YOLO, SAM), measurement algorithms, a 24/7 inference service, standalone executables and a Streamlit app.</p>
+        <div class="kv"><span><b>&lt;0.01 s</b>/image, from 5&ndash;10 min</span><span><b>&lt;0.5 nm</b> error vs. 2&ndash;3 nm manual</span><span><b>&minus;90%</b> cost</span><span><b>200+</b> wafers</span></div>
       </div>
-      <figcaption><b>Figure 1.</b> Instance segmentation running on a noisy microscopy field: masks, bounding boxes, confidence and size statistics update as the model scans. An illustration of the kind of model behind the production systems in Section 1.</figcaption>
-    </figure>
-  </div>
-
-  <!-- ===== Table 1 ===== -->
-  <div class="narrow" style="max-width:none;margin-top:28px">
-    <p class="tcap"><b>Table 1.</b> Headline results. Production numbers come from deployed systems; research numbers from held-out test sets.</p>
-    <div class="tablewrap">
-    <table class="booktabs">
-      <thead><tr><th>Result</th><th>Context</th><th class="num">Value</th></tr></thead>
-      <tbody>
-        <tr><td>Analysis time per image</td><td>AGIM, production (vs. 5&ndash;10 min manual)</td><td class="num best">&lt;0.01 s</td></tr>
-        <tr><td>Measurement error</td><td>AGIM, production (vs. 2&ndash;3 nm human)</td><td class="num best">0.1&ndash;0.5 nm</td></tr>
-        <tr><td>Operating cost</td><td>AGIM vs. manual measurement</td><td class="num">&minus;90%</td></tr>
-        <tr><td>Error reduction from data search</td><td>Evolutionary augmentation search, 121 models</td><td class="num best">&minus;46%</td></tr>
-        <tr><td>Training data needed</td><td>YOLOv8 detector, within 0.15 nm of expert</td><td class="num">38 images</td></tr>
-        <tr><td>LLM assistant adoption</td><td>AI SPC assistant, production (29 lots, 423 files)</td><td class="num">258+ visits</td></tr>
-      </tbody>
-    </table>
     </div>
-  </div>
 
-  <!-- ===== 1 Work ===== -->
-  <section id="work">
-    <div class="sec">
-      <div class="sec-label">Section 1</div>
-      <div class="body">
-        <h2 class="s"><span class="n">1</span>Selected work</h2>
-        <p>Each project starts with a measurable bottleneck and ends as software people rely on: services, web apps and agents with typed contracts, tests, logging and real users.</p>
+    <div class="entry">
+      <div class="thumb">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g font-family="Inter,sans-serif" font-size="15" fill="#424a53">
+            <text x="18" y="57">defocus</text><text x="18" y="91">noise</text><text x="18" y="125">warp</text><text x="18" y="159">brightness</text>
+          </g>
+          <g fill="#eef1f4"><rect x="110" y="46" width="172" height="14" rx="2"/><rect x="110" y="80" width="172" height="14" rx="2"/><rect x="110" y="114" width="172" height="14" rx="2"/><rect x="110" y="148" width="172" height="14" rx="2"/></g>
+          <g fill="#0969da"><rect x="110" y="46" width="158" height="14" rx="2"/><rect x="110" y="80" width="93" height="14" rx="2" opacity=".8"/><rect x="110" y="114" width="57" height="14" rx="2" opacity=".6"/><rect x="110" y="148" width="31" height="14" rx="2" opacity=".45"/></g>
+          <text x="18" y="22" font-family="JetBrains Mono,monospace" font-size="12.5" fill="#6e7781">XAI attribution · 121 models</text>
+        </svg>
+      </div>
+      <div>
+        <div class="lab"><span class="badge ip">Invention disclosure</span></div><h3>Evolutionary augmentation search with explainable AI</h3>
+        <p class="desc">Trains and ranks 121 Mask R-CNN models automatically from about 20 labeled images. Integrated Gradients and a surrogate MLP explain which augmentations drive accuracy.</p>
+        <div class="kv"><span><b>&minus;46%</b> measurement error</span><span><b>0.59 nm</b> MAE</span><span><b>r = 0.993</b> vs. ground truth</span></div>
+      </div>
+    </div>
 
-        <!-- 1.1 AGIM -->
-        <h3><span class="n">1.1</span>AGIM: a production computer vision platform</h3>
-        <div class="status"><span class="dot live"></span>In production for 6+ months · 200+ wafers · FY25 Innovation Award nominee</div>
-        <div class="split">
-          <div>
-            <p>I designed and built AGIM (AI-Guided Imaging Metrology) from scratch: model training, measurement algorithms, a scheduled inference service and the user-facing apps. It replaced a manual, minutes-per-image workflow with automated, nanometer-accurate measurements on electron-microscope images.</p>
-            <div class="metrics-inline">
-              <div><b>&lt;0.01 s</b><span>per image, from 5&ndash;10 min</span></div>
-              <div><b>&lt;0.5 nm</b><span>error, vs. 2&ndash;3 nm by hand</span></div>
-              <div><b>&minus;90%</b><span>operating cost</span></div>
-            </div>
-            <ul>
-              <li>Multi-class instance segmentation (Detectron2, YOLO, SAM) plus geometric post-processing that turns masks into calibrated measurements.</li>
-              <li>Dense analysis of <b>12,321 objects per image</b>, extracting coordinates and contrast to flag electrical defects.</li>
-              <li>A YOLOv8 detector trained on only <b>38 noisy images</b>, within 0.15 nm of expert measurement.</li>
-              <li>Evolutionary data synthesis and negative-selection filtering grew training data 4&times; and removed false double detections.</li>
-              <li>Shipped three ways: a 24/7 scheduled background service, standalone Windows executables that need no Python or ML install, and a Streamlit web app.</li>
-            </ul>
-            <div class="tools"><b>Tools:</b> PyTorch, Detectron2 (Mask R-CNN), YOLOv8/11, SAM, OpenCV, Streamlit, PyInstaller</div>
-          </div>
-          <div class="figpair">
-            <figure>
-              <div class="frame"><img src="images/set_1.png" alt="Instance segmentation of nanoparticles in a noisy STEM image, with zoomed-in mask and confidence" loading="lazy" width="1600" height="1000"></div>
-              <figcaption><b>Figure 2.</b> Instance segmentation under heavy detector noise: raw image, predictions and zoom<span class="cite">[1]</span>.</figcaption>
-            </figure>
-            <figure>
-              <div class="frame"><img src="images/WL.png" alt="Automatic detection of break and short defects on line patterns in SEM images" loading="lazy" width="1640" height="513"></div>
-              <figcaption><b>Figure 3.</b> Defect detection on line patterns: breaks and shorts localized automatically.</figcaption>
-            </figure>
-          </div>
-        </div>
+    <div class="entry">
+      <div class="thumb">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g stroke="#c9d1d9" stroke-width="1.4"><line x1="150" y1="52" x2="48" y2="102"/><line x1="150" y1="52" x2="116" y2="102"/><line x1="150" y1="52" x2="184" y2="102"/><line x1="150" y1="52" x2="252" y2="102"/>
+          <line x1="48" y1="102" x2="150" y2="160"/><line x1="116" y1="102" x2="150" y2="160"/><line x1="184" y1="102" x2="150" y2="160"/><line x1="252" y1="102" x2="150" y2="160"/></g>
+          <rect x="92" y="34" width="116" height="30" rx="5" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+          <text x="150" y="54" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#1f2328">Orchestrator</text>
+          <g font-family="Inter,sans-serif" font-size="12.5" fill="#424a53" text-anchor="middle">
+            <circle cx="48" cy="102" r="22" fill="#fff" stroke="#8c959f"/><text x="48" y="106">Sim</text>
+            <circle cx="116" cy="102" r="22" fill="#fff" stroke="#8c959f"/><text x="116" y="106">Data</text>
+            <circle cx="184" cy="102" r="22" fill="#fff" stroke="#8c959f"/><text x="184" y="106">Fuse</text>
+            <circle cx="252" cy="102" r="22" fill="#fff" stroke="#8c959f"/><text x="252" y="106">Gap</text>
+          </g>
+          <rect x="84" y="146" width="132" height="30" rx="5" fill="#ddf4ff" stroke="#54aeff"/>
+          <text x="150" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#0550ae">Prediction</text>
+        </svg>
+      </div>
+      <div>
+        <div class="lab"><span class="badge ip">Invention disclosure</span></div><h3>Multi-agent system for process prediction</h3>
+        <p class="desc">Five agents run simulation sweeps across commercial simulators, learn the gap between simulation and experiment, and recommend recipes with calibrated uncertainty.</p>
+        <div class="kv"><span>Projected <b>50%+</b> fewer experimental wafers</span></div>
+      </div>
+    </div>
 
-        <!-- 1.2 Augmentation search -->
-        <h3><span class="n">1.2</span>Evolutionary data search, explained with XAI</h3>
-        <div class="status"><span class="dot"></span>Research-validated across 121 models · Invention disclosure · 2026 Innovation Bazaar</div>
-        <div class="split">
-          <div>
-            <p>What makes a model accurate when only about 20 labeled images exist? I turned the question into a search problem, then used explainable AI to find an answer that transfers across datasets.</p>
-            <ul>
-              <li>Augmentations that model how the images are acquired (defocus blur, detector noise) alongside standard geometric and photometric ones.</li>
-              <li>A two-round evolutionary search over <b>46 dataset features</b>, training and ranking <b>121 Mask R-CNN models</b> automatically, scored jointly on mask mAP and downstream error in nanometers.</li>
-              <li>A surrogate MLP (5-fold R&sup2; = 0.85), PCA and autoencoder embeddings, Integrated Gradients and permutation importance all identify <b>defocus rate as the dominant, transferable driver</b>.</li>
-            </ul>
-            <div class="metrics-inline">
-              <div><b>0.59 nm</b><span>absolute CD error</span></div>
-              <div><b>0.808</b><span>mask mAP<sub>50&ndash;95</sub></span></div>
-              <div><b>r = 0.993</b><span>vs. ground truth</span></div>
-            </div>
-          </div>
-          <figure>
-            <div class="diagram">
-              <div class="pipe">
-                <div class="step"><i></i><div><b>Pixel-accurate expert annotations</b><span>High-magnification images; 8 held-out for testing</span></div><em>n = 20</em></div>
-                <div class="step"><i></i><div><b>Round 1: broad search</b><span>Geometric, photometric and acquisition-aware operations</span></div><em>100 datasets</em></div>
-                <div class="step"><i></i><div><b>Round 2: anchored refinement</b><span>Mutate around the top-5 anchors</span></div><em>20 datasets</em></div>
-                <div class="step"><i></i><div><b>Joint scoring</b><span>Mask mAP<sub>50&ndash;95</sub> and CD mean absolute error</span></div><em>121 models</em></div>
-                <div class="step x"><i></i><div><b>Attribution: what mattered?</b>
-                  <div class="bars">
-                    <div class="bar"><span>Defocus rate</span><div class="track"><div class="fill" data-w="92"></div></div></div>
-                    <div class="bar"><span>Noise level</span><div class="track"><div class="fill" data-w="54"></div></div></div>
-                    <div class="bar"><span>Elastic warp</span><div class="track"><div class="fill" data-w="33"></div></div></div>
-                    <div class="bar"><span>Brightness</span><div class="track"><div class="fill" data-w="18"></div></div></div>
-                  </div>
-                  <div class="note">Bar lengths show the ranking only, not measured values.</div>
-                </div><em>XAI</em></div>
-              </div>
-            </div>
-            <figcaption><b>Figure 4.</b> Two-round search pipeline and the attribution step that explains which augmentations drive accuracy.</figcaption>
-          </figure>
-        </div>
+    <div class="entry">
+      <div class="thumb">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g font-family="JetBrains Mono,monospace" font-size="14">
+            <text x="20" y="58" fill="#8250df">plan</text><text x="62" y="58" fill="#424a53">= llm.plan(q)</text>
+            <text x="20" y="86" fill="#424a53">check_types</text><text x="20" y="108" fill="#424a53">check_units</text><text x="20" y="130" fill="#424a53">check_order</text><text x="20" y="152" fill="#424a53">check_lineage</text>
+            <text x="20" y="180" fill="#6e7781">audit.log(plan)</text>
+          </g>
+          <g fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M152 80l5 5 9-10"/><path d="M152 102l5 5 9-10"/><path d="M152 124l5 5 9-10"/><path d="M152 146l5 5 9-10"/>
+          </g>
+          <rect x="190" y="96" width="94" height="42" rx="6" fill="#dafbe1" stroke="#4ac26b"/>
+          <text x="237" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#1a7f37">execute</text>
+        </svg>
+      </div>
+      <div>
+        <div class="lab"><span class="badge ip">Invention disclosure</span></div><h3>LLM plans, a compiler verifies</h3>
+        <p class="desc">An LLM-orchestrated data workflow where every plan is checked for types, physical units, order and lineage before it runs. Typed evidence packets, audit logs and tests against offline mock LLMs.</p>
+        <div class="tags"><span>Claude</span><span>GPT-4o</span><span>Pydantic v2</span><span>Portkey</span><span>pytest</span></div>
+      </div>
+    </div>
 
-        <!-- 1.3 Multi-agent -->
-        <h3><span class="n">1.3</span>A multi-agent system that predicts process outcomes before wafers are spent</h3>
-        <div class="status"><span class="dot"></span>Invention disclosure · Prototype</div>
-        <div class="split">
-          <div>
-            <p>Specialized agents run large simulation sweeps across several commercial simulators, learn the gap between simulation and real experiments, and recommend recipes with calibrated uncertainty, closing the loop between virtual and physical experiments.</p>
-            <ul>
-              <li>API-driven design-of-experiments sweeps with automatic parameter-sensitivity ranking.</li>
-              <li>A gap-closing ML agent learns the residual error between simulation and wafer data.</li>
-              <li>Uncertainty-aware predictions for untested process windows, with closed-loop recommendations.</li>
-            </ul>
-            <p>Projected impact: <b>50%+ fewer experimental wafers</b>.</p>
-          </div>
-          <figure>
-            <div class="diagram">
-              <div class="agents">
-                <div class="ag core"><small>Orchestrator</small><b>Planning and task routing</b></div>
-                <div class="ag"><small>Agent 1</small><b>Simulation</b><span>DOE sweeps across simulators via API</span></div>
-                <div class="ag"><small>Agent 2</small><b>Experimental data</b><span>Ingests and standardizes ground truth</span></div>
-                <div class="ag"><small>Agent 3</small><b>Integration</b><span>Cross-simulator comparison and fusion</span></div>
-                <div class="ag"><small>Agent 4</small><b>Gap-closing ML</b><span>Learns simulation-to-wafer residuals</span></div>
-                <div class="arrowdown">&darr;</div>
-                <div class="ag out"><small>Agent 5</small><b>Uncertainty-aware process window and recipe recommendation</b></div>
-              </div>
-            </div>
-            <figcaption><b>Figure 5.</b> Agent architecture: four specialist agents feed a prediction agent under one orchestrator.</figcaption>
-          </figure>
-        </div>
-
-        <!-- 1.4 LLM dataflow -->
-        <h3><span class="n">1.4</span>LLM plans, a compiler verifies</h3>
-        <div class="status"><span class="dot"></span>Invention disclosure · Prototype</div>
-        <div class="split">
-          <div>
-            <p>An LLM-orchestrated dataflow for engineering evidence, built on one rule: the language model proposes, deterministic code decides. Every plan is checked against types, physical units, process order and data lineage before anything runs, so a hallucinated step cannot reach a conclusion.</p>
-            <ul>
-              <li>Two synchronized graphs: a process graph (lot, wafer, die, layer) and an evidence graph (image, calibration, measurement, conclusion).</li>
-              <li>Typed evidence packets that carry units, coordinate transforms, uncertainty and a lineage fingerprint.</li>
-              <li>Closure-state gating and local subgraph patching: fix only what is missing and reuse the rest.</li>
-              <li>A sandboxed statistics engine that writes multi-step analyses and charts, with full unit-test coverage.</li>
-            </ul>
-            <div class="tools"><b>Tools:</b> Claude, GPT-4o, Portkey AI Gateway, Pydantic v2, JSONL audit logs, pytest</div>
-          </div>
-          <figure>
-<div class="listing"><span class="c"># the LLM proposes a plan; the compiler decides</span>
-plan = <span class="f">llm.plan</span>(question, schema=<span class="s">EvidencePlan</span>)
-
-<span class="k">for</span> step <span class="k">in</span> plan.steps:
-    <span class="f">check_types</span>(step)      <span class="c"># typed packets</span>
-    <span class="f">check_units</span>(step)      <span class="c"># nm is not px</span>
-    <span class="f">check_sequence</span>(step)   <span class="c"># process order</span>
-    <span class="f">check_lineage</span>(step)    <span class="c"># fingerprint</span>
-
-<span class="k">if not</span> closure.<span class="f">is_closed</span>():
-    graph.<span class="f">patch_local</span>(closure.gaps)
-
-<span class="f">audit.log</span>(plan, model=<span class="s">"claude"</span>, ms=<span class="m">412</span>)</div>
-            <figcaption><b>Listing 1.</b> Simplified control flow: LLM planning is separated from deterministic constraint checks.</figcaption>
-          </figure>
-        </div>
-
-        <!-- 1.5 others -->
-        <h3><span class="n">1.5</span>Other systems</h3>
-        <ul>
-          <li><b>AI SPC assistant and data chatbot</b> (in production). Natural-language filtering, SPC and Cpk calculation and interactive control charts over hundreds of measurement files, grounded strictly in source data. 29 lots, 423 files and 258+ visits since launch.</li>
-          <li><b>Agentic workflow tooling.</b> An LLM process-flow resolver with Pydantic-validated output and human-in-the-loop overrides, plus a custom GitHub Copilot SDK extension that routes UI actions to local Python pipelines.</li>
-          <li><b>24/7 data ingestion pipeline.</b> Microsoft Graph and MSAL pull partner data from SharePoint into MySQL around the clock, with multi-table joins at die level for downstream ML.</li>
-          <li><b>GPU and platform architecture.</b> Set up and administer a CUDA / PyTorch / Detectron2 GPU workstation; designed a multi-GPU training workstation and a team inference server (FastAPI, vLLM / Triton, PostgreSQL, Docker / Kubernetes); evaluated a Databricks lakehouse on GCP (Delta Lake, Unity Catalog, MLflow) including a 25 TB migration plan.</li>
-          <li><b>Replicated service on gRPC.</b> Built from scratch with Lamport clocks, read-your-writes and monotonic-writes consistency, 16+ thread pools and 13 automated concurrency and fault tests.</li>
-        </ul>
+    <div class="entry">
+      <div class="thumb">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g stroke-dasharray="4 4" stroke="#cf222e" stroke-width="1" opacity=".6"><line x1="20" y1="64" x2="280" y2="64"/><line x1="20" y1="160" x2="280" y2="160"/></g>
+          <line x1="20" y1="112" x2="280" y2="112" stroke="#8c959f" stroke-width="1"/>
+          <polyline fill="none" stroke="#0969da" stroke-width="1.8" points="24,118 44,104 64,122 84,110 104,98 124,116 144,128 164,106 184,118 204,92 224,56 244,108 264,120 276,112"/>
+          <g fill="#0969da"><circle cx="24" cy="118" r="2.6"/><circle cx="44" cy="104" r="2.6"/><circle cx="64" cy="122" r="2.6"/><circle cx="84" cy="110" r="2.6"/><circle cx="104" cy="98" r="2.6"/><circle cx="124" cy="116" r="2.6"/><circle cx="144" cy="128" r="2.6"/><circle cx="164" cy="106" r="2.6"/><circle cx="184" cy="118" r="2.6"/><circle cx="204" cy="92" r="2.6"/><circle cx="244" cy="108" r="2.6"/><circle cx="264" cy="120" r="2.6"/><circle cx="276" cy="112" r="2.6"/></g>
+          <circle cx="224" cy="56" r="4.5" fill="#cf222e"/>
+          <g font-family="JetBrains Mono,monospace" font-size="12" fill="#6e7781"><text x="246" y="58">UCL</text><text x="246" y="176">LCL</text></g>
+                    <text x="20" y="30" font-family="Inter,sans-serif" font-size="14" fill="#424a53">&ldquo;Show Cpk by lot&rdquo;</text>
+        </svg>
+      </div>
+      <div>
+        <div class="lab"><span class="badge prod">Production</span></div><h3>AI SPC assistant</h3>
+        <p class="desc">A chat assistant for engineering data: natural-language filtering, SPC and Cpk, and interactive control charts, grounded strictly in source data.</p>
+        <div class="kv"><span><b>29</b> lots</span><span><b>423</b> files</span><span><b>258+</b> visits since launch</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 2 Engineering ===== -->
-  <section id="approach">
-    <div class="sec">
-      <div class="sec-label">Section 2</div>
-      <div class="body">
-        <h2 class="s"><span class="n">2</span>How I engineer AI systems</h2>
-        <p>Accurate models are only half the job. Below is the stack I build and maintain myself, from ingestion to the interfaces people use, with quality controls running through every layer.</p>
-        <figure style="margin:22px 0 30px">
-          <div class="arch">
-            <div class="layers">
-              <div class="layer"><div class="ln">Interfaces</div><div class="lc"><span>Streamlit web apps</span><span>Standalone .exe (PyInstaller)</span><span>PyQt5 desktop tools</span><span>Copilot SDK extension</span></div></div>
-              <div class="layer"><div class="ln">Services</div><div class="lc"><span>24/7 scheduled workers</span><span>Multiprocessing pools</span><span>Flask / FastAPI</span><span>CLI tools</span></div></div>
-              <div class="layer hl"><div class="ln">LLM orchestration</div><div class="lc"><span>Portkey gateway: Claude, GPT-4o</span><span>Pydantic contracts</span><span>Constraint compiler</span><span>Multi-agent routing</span></div></div>
-              <div class="layer"><div class="ln">Models</div><div class="lc"><span>PyTorch</span><span>Mask R-CNN</span><span>YOLOv8 / 11</span><span>SAM</span><span>ONNX Runtime</span><span>XAI: IG, surrogates</span></div></div>
-              <div class="layer"><div class="ln">Data</div><div class="lc"><span>MS Graph + MSAL ingestion</span><span>MySQL / SQL Server</span><span>Domain file parsers</span><span>Pandas</span></div></div>
-            </div>
-            <div class="qa"><b>Quality, every layer</b><span>pytest contract suites</span><span>Offline mock LLMs</span><span>Typed schemas</span><span>JSONL audit logs</span></div>
-          </div>
-          <figcaption><b>Figure 6.</b> The production AI stack I design, build and operate, with the tools used at each layer.</figcaption>
-        </figure>
-        <p><b>Contracts before code.</b> Every boundary is typed with Pydantic or dataclasses, and every LLM output is validated against a schema. Bad data fails loudly at the edge instead of quietly downstream.</p>
-        <p><b>Language models propose, deterministic code decides.</b> LLM plans pass type, unit, order and lineage checks before execution, and every call is logged for audit. Tests run against offline mock LLMs, so the suite is fast and repeatable.</p>
-        <p><b>Optimize the metric that matters.</b> Models are ranked on the downstream error users care about, in nanometers and dollars, not only on mAP. Small data is handled with search and strong priors, not wishful thinking.</p>
-        <p><b>Explain, then deploy.</b> Attribution and surrogate models show why a model works before it ships, which is what makes engineers trust it.</p>
-        <p><b>Own it in production.</b> Concurrency with deadlock-safe locking, scheduled services, packaging for machines without Python, and training for the people who use the tools. Adoption is part of the job.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 3 Stack ===== -->
-  <section id="stack">
-    <div class="sec">
-      <div class="sec-label">Section 3</div>
-      <div class="body">
-        <h2 class="s"><span class="n">3</span>Engineering stack</h2>
-        <p class="tcap"><b>Table 2.</b> Languages, frameworks and practices used in production.</p>
-        <table class="booktabs stack">
-          <tbody>
-            <tr><td>Languages</td><td>Python (primary), SQL, JavaScript / Node.js, C#, Java, PowerShell, MATLAB</td></tr>
-            <tr><td>Deep learning &amp; vision</td><td>PyTorch, Detectron2 / Mask R-CNN, YOLOv8 / YOLO11, Segment Anything, TorchVision, TensorFlow / Keras, ONNX Runtime, OpenCV, scikit-image, DeepSORT, CUDA</td></tr>
-            <tr><td>LLMs &amp; agents</td><td>Claude, GPT-4o, multi-agent orchestration, Pydantic v2 structured outputs, Portkey AI Gateway, prompt engineering, offline mock-LLM testing, GitHub Copilot SDK extensions, audit logging</td></tr>
-            <tr><td>ML, XAI &amp; optimization</td><td>scikit-learn, Integrated Gradients, permutation importance, surrogate models, PCA and autoencoders, Gaussian mixture models, evolutionary algorithms, artificial immune systems</td></tr>
-            <tr><td>Software engineering</td><td>Object-oriented and modular design, typed data contracts, multiprocessing and threading, pytest / unittest contract suites, structured logging, CLI tools, UML, CI/CD and configuration management</td></tr>
-            <tr><td>Apps &amp; deployment</td><td>Streamlit, FastAPI, Flask, Waitress, Docker, PyInstaller, cx_Freeze, PyQt5, Git / GitHub, Linux</td></tr>
-            <tr><td>Data &amp; platforms</td><td>MySQL, SQL Server, SQLite, Pandas, NumPy, SciPy, Plotly, Microsoft Graph, Databricks, MLflow, Delta Lake</td></tr>
-            <tr><td>Distributed systems</td><td>gRPC and Protobuf, Lamport clocks, client-centric consistency, fault-injection testing, applied cryptography</td></tr>
-            <tr><td>Application domain</td><td>Semiconductor manufacturing: inline metrology, yield and defect data, electron-microscope imaging</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 4 Experience ===== -->
-  <section id="experience">
-    <div class="sec">
-      <div class="sec-label">Section 4</div>
-      <div class="body">
-        <h2 class="s"><span class="n">4</span>Experience</h2>
-        <div class="cv">
-          <div class="row"><div class="yr">2024 &ndash; present</div><div><h4>Senior / Staff Engineer</h4><div class="org">Sandisk (formerly Western Digital), Advanced Memory Development</div>
-            <p>Lead developer of the team&rsquo;s AI software, from research prototypes to production services:</p>
-            <ul>
-              <li><b>AGIM</b>, a production computer vision platform I built end to end: &lt;0.01 s per image instead of 5&ndash;10 min, &lt;0.5 nm error instead of 2&ndash;3 nm, about 90% lower cost; 200+ wafers over 6+ months.</li>
-              <li><b>Evolutionary augmentation search</b> for small-sample vision: 121 Mask R-CNN models trained and ranked automatically; 46% lower measurement error (0.59 nm); XAI attribution (Integrated Gradients, surrogate MLP) identified the dominant driver.</li>
-              <li><b>Multi-agent LLM systems</b> for process simulation and prediction, and an LLM-orchestrated evidence dataflow with deterministic constraint compilation.</li>
-              <li><b>AI SPC assistant</b>, production web apps and a 24/7 data ingestion pipeline; three invention disclosures; FY25 Innovation Award nominee.</li>
-            </ul></div><div class="loc">Milpitas, CA</div></div>
-          <div class="row"><div class="yr">2022 &ndash; 2024</div><div><h4>Senior Process Engineer</h4><div class="org">TDK Headway Technologies</div><p>Built SPC and quality data pipelines in SQL and Python, applied MLP and PCA models to quality control, and automated inspection analysis.</p></div><div class="loc">Milpitas, CA</div></div>
-          <div class="row"><div class="yr">2019 &ndash; 2022</div><div><h4>Research scientist and principal investigator</h4><div class="org">Missouri S&amp;T; University of Pittsburgh; China University of Geosciences; Pacific Northwest National Laboratory</div><p>Built deep-learning segmentation for microscopy images (SAM, Detectron2) and Python analysis pipelines; led a research lab and team as an independent PI with a $450K startup grant.</p></div><div class="loc">US · China</div></div>
-        </div>
-
-        <h3 style="margin-top:36px">Education</h3>
-        <div class="cv">
-          <div class="row"><div class="yr">Ongoing</div><div><h4>Graduate Computer Science</h4><div class="org">Arizona State University</div><p>Distributed and multiprocessor operating systems, data processing at scale, advanced software analysis and design, software process and quality, applied cryptography, biocomputing, data visualization.</p></div><div class="loc"></div></div>
-          <div class="row"><div class="yr">2019</div><div><h4>Ph.D.</h4><div class="org">Binghamton University (SUNY)</div><p>Materials Science and Engineering. Earlier: M.Eng. and B.Eng., Northwestern Polytechnical University.</p></div><div class="loc"></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 5 Publications ===== -->
   <section id="publications">
-    <div class="sec">
-      <div class="sec-label">Section 5</div>
-      <div class="body">
-        <h2 class="s"><span class="n">5</span>Publications and recognition</h2>
-        <ol class="refs">
-          <li><span><b>H. Zhang</b>, J. Bai, X. Chen, C. Li, C. Zhong, J. Fang, G. Zhou. Deep-learning recognition of scanning transmission electron microscopy: quantifying and mitigating the influence of Gaussian noises. <i>arXiv:2409.16637</i>, 2024. <a href="https://arxiv.org/abs/2409.16637" target="_blank" rel="noopener">[link]</a></span></li>
-        </ol>
-        <p style="margin-top:14px;font-size:16px">Earlier research: 30+ peer-reviewed papers, 1,737+ citations, h-index 17, including <i>Chemical Reviews</i>, <i>Nature Communications</i> and <i>Science Advances</i>. <a href="https://scholar.google.com/citations?user=nZpBEMcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
-
-        <ul class="honors" style="margin-top:22px">
-          <li><span>FY25</span><span><b>Innovation Award nominee</b>, company-wide AI/ML category, for AGIM</span></li>
-          <li><span>2025, 2026</span><span><b>Innovation Bazaar presenter</b>: AI vision metrology, AI agents for process simulation, physics-informed AI</span></li>
-          <li><span>2025 &ndash; 2026</span><span><b>Three invention disclosures</b>: multi-agent process prediction; augmentation search for small-sample vision; LLM-orchestrated evidence dataflow with constraint compilation</span></li>
-          <li><span>Leadership</span><span><b>FY26 leadership program</b>; cross-team trainer for AI tool adoption; former PI; bilingual in English and Mandarin</span></li>
-        </ul>
+    <h2>Publications</h2>
+    <div class="entry">
+      <div class="thumb"><img src="images/set_1.png" alt="Instance segmentation of particles in noisy STEM images" loading="lazy" width="1600" height="1000"></div>
+      <div>
+        <div class="lab"><span class="badge pub">arXiv</span></div><h3><a href="https://arxiv.org/abs/2409.16637" target="_blank" rel="noopener">Deep-Learning Recognition of Scanning Transmission Electron Microscopy: Quantifying and Mitigating the Influence of Gaussian Noises</a></h3>
+        <div class="au"><b>Hanlei Zhang</b>, Jincheng Bai, Xiabo Chen, Can Li, Chuanjian Zhong, Jiye Fang, Guangwen Zhou</div>
+        <div class="ven">arXiv:2409.16637, 2024</div>
       </div>
     </div>
+    <p class="more">Earlier research: 30+ peer-reviewed papers and 1,737+ citations. Full list on <a href="https://scholar.google.com/citations?user=nZpBEMcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
   </section>
 
-  <!-- ===== Contact ===== -->
-  <div class="contact" id="contact">
-    <h2>Correspondence</h2>
-    <p>I&rsquo;m glad to talk about computer vision, explainable AI and LLM agents for science and manufacturing.</p>
-    <div class="contact-grid">
-      <a href="mailto:hzhang92@binghamton.edu"><small>Email</small><b>hzhang92@binghamton.edu</b></a>
-      <a href="https://www.linkedin.com/in/hanlei-zhang-6926a5b3/" target="_blank" rel="noopener"><small>LinkedIn</small><b>hanlei-zhang</b></a>
-      <a href="https://scholar.google.com/citations?user=nZpBEMcAAAAJ&amp;hl=en" target="_blank" rel="noopener"><small>Google Scholar</small><b>Publications</b></a>
-      <a href="https://github.com/hanleizhang92" target="_blank" rel="noopener"><small>GitHub</small><b>hanleizhang92</b></a>
-    </div>
-  </div>
-</div>
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, SQL, JavaScript / Node.js, C#, Java</dd>
+      <dt>ML &amp; vision</dt><dd>PyTorch, Detectron2, YOLO, SAM, OpenCV, scikit-learn, ONNX Runtime</dd>
+      <dt>LLMs</dt><dd>Claude, GPT-4o, Portkey, Pydantic, multi-agent orchestration</dd>
+      <dt>Engineering</dt><dd>Streamlit, FastAPI, Flask, Docker, gRPC, pytest, MySQL, PyInstaller</dd>
+    </dl>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="cv">
+      <li><span><b>Senior / Staff Engineer</b>, Sandisk (formerly Western Digital)</span><span class="y">2024 &ndash; now</span></li>
+      <li><span><b>Senior Process Engineer</b>, TDK Headway Technologies</span><span class="y">2022 &ndash; 2024</span></li>
+      <li><span><b>Research Scientist &amp; PI</b>, Missouri S&amp;T, Univ. of Pittsburgh, PNNL and others</span><span class="y">2019 &ndash; 2022</span></li>
+    </ul>
+    <h2 style="margin-top:30px">Education</h2>
+    <ul class="cv">
+      <li><span><b>Graduate Computer Science</b>, Arizona State University</span><span class="y">ongoing</span></li>
+      <li><span><b>Ph.D.</b>, Binghamton University</span><span class="y">2019</span></li>
+    </ul>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap"><span>&copy; <span id="yr">2026</span> Hanlei Zhang</span><span>Last updated December 2026</span></div>
-</footer>
+<footer><span>&copy; <span id="yr">2026</span> Hanlei Zhang</span><span>Last updated December 2026</span></footer>
+</div>
 
 <script>
 {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  /* attribution bars fill when visible */
-  const barObs = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%');
-    barObs.unobserve(e.target);
-  }), {threshold:.3});
-  document.querySelectorAll('.bars').forEach(b => barObs.observe(b));
-
-  /* ---------- Figure 1: live segmentation ---------- */
+  /* live segmentation thumbnail */
   const cv = document.getElementById('seg'), ctx = cv.getContext('2d');
-  let W, H, dpr, particles = [], noise, scanY = 0, frame = 0, cycle = 0, running = true;
   const palette = ['#4dabf7','#69db7c','#ffa94d','#da77f2','#ffd43b','#38d9a9'];
+  let W, H, dpr, parts = [], noise, scanY = 0, frame = 0, cycle = 0, running = true;
 
   function makeNoise(){
     noise = document.createElement('canvas'); noise.width = W; noise.height = H;
@@ -623,27 +322,27 @@ plan = <span class="f">llm.plan</span>(question, schema=<span class="s">Evidence
     for (let i = 0; i < d.length; i += 4){ const v = 24 + Math.random()*40; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
     n.putImageData(img, 0, 0);
   }
-  function blob(r, shape){
-    const pts = [], k = 28, seed = Math.random()*10;
+  function blob(r, sq){
+    const pts = [], k = 24, seed = Math.random()*10;
     for (let i = 0; i < k; i++){
       const a = i/k*Math.PI*2; let rr;
-      if (shape === 'sq'){ const c = Math.cos(a), s = Math.sin(a); rr = r/Math.pow(Math.pow(Math.abs(c),3.2)+Math.pow(Math.abs(s),3.2),1/3.2)*0.92; }
+      if (sq){ const c = Math.cos(a), s = Math.sin(a); rr = r/Math.pow(Math.pow(Math.abs(c),3.2)+Math.pow(Math.abs(s),3.2),1/3.2)*0.92; }
       else rr = r*(1+0.06*Math.sin(a*3+seed)+0.04*Math.sin(a*5+seed*2));
       pts.push([Math.cos(a)*rr, Math.sin(a)*rr]);
     }
     return pts;
   }
   function layout(){
-    particles = [];
-    const n = Math.round(W*H/9000), shape = cycle % 2 ? 'sq' : 'ci';
+    parts = [];
+    const n = Math.round(W*H/(1700*dpr*dpr)), sq = cycle % 2 === 1;
     let tries = 0;
-    while (particles.length < n && tries < 4000){
+    while (parts.length < n && tries < 3000){
       tries++;
-      const r = (W/34)*(0.75+Math.random()*0.6), x = r+Math.random()*(W-2*r), y = r+Math.random()*(H-2*r);
-      if (!particles.every(p => Math.hypot(p.x-x, p.y-y) > p.r+r+6*dpr)) continue;
+      const r = (W/26)*(0.7+Math.random()*0.6), x = r+Math.random()*(W-2*r), y = r+Math.random()*(H-2*r);
+      if (!parts.every(p => Math.hypot(p.x-x, p.y-y) > p.r+r+4*dpr)) continue;
       const rot = Math.random()*Math.PI, c = Math.cos(rot), s = Math.sin(rot);
-      const pts = blob(r, shape).map(p => [x+p[0]*c-p[1]*s, y+p[0]*s+p[1]*c]);
-      particles.push({x, y, r, pts, col: palette[particles.length % palette.length], conf: 0.9+Math.random()*0.099, det: 0, shade: 150+Math.random()*60});
+      parts.push({x, y, r, det: 0, shade: 150+Math.random()*60, col: palette[parts.length % palette.length],
+        pts: blob(r, sq).map(p => [x+p[0]*c-p[1]*s, y+p[0]*s+p[1]*c])});
     }
   }
   function resize(){
@@ -652,46 +351,33 @@ plan = <span class="f">llm.plan</span>(question, schema=<span class="s">Evidence
     W = Math.max(1, Math.round(rect.width*dpr)); H = Math.max(1, Math.round(rect.height*dpr));
     cv.width = W; cv.height = H; makeNoise(); layout(); scanY = 0;
   }
-  function path(pts){ ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); }
-  function rgba(h, a){ const n = parseInt(h.slice(1), 16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; }
-  const hudN = document.getElementById('hudN'), hudCD = document.getElementById('hudCD'), hudConf = document.getElementById('hudConf');
+  const path = pts => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); };
+  const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; };
 
   function draw(){
     frame++;
     ctx.drawImage(noise, (frame*3)%7-3, (frame*5)%7-3, W+6, H+6);
-    particles.forEach(p => {
+    parts.forEach(p => {
       const g = ctx.createRadialGradient(p.x, p.y, p.r*0.1, p.x, p.y, p.r*1.05), s = p.shade;
       g.addColorStop(0, `rgba(${s},${s},${s},.85)`); g.addColorStop(.8, `rgba(${s},${s},${s},.55)`); g.addColorStop(1, `rgba(${s},${s},${s},0)`);
       ctx.fillStyle = g; path(p.pts); ctx.fill();
     });
     ctx.globalAlpha = .35; ctx.drawImage(noise, -((frame*7)%5), -((frame*3)%5), W+5, H+5); ctx.globalAlpha = 1;
-
-    if (!reduce) scanY += H/240; else scanY = H*1.5;
-    let det = 0, rSum = 0, cSum = 0;
-    particles.forEach(p => {
-      if (scanY > p.y + p.r) p.det = Math.min(1, p.det + 0.06);
+    scanY = reduce ? H*1.5 : scanY + H/200;
+    parts.forEach(p => {
+      if (scanY > p.y + p.r) p.det = Math.min(1, p.det + 0.07);
       if (p.det <= 0) return;
-      det++; rSum += p.r; cSum += p.conf;
-      const a = p.det;
-      ctx.fillStyle = rgba(p.col, .3*a); path(p.pts); ctx.fill();
-      ctx.strokeStyle = rgba(p.col, .95*a); ctx.lineWidth = 1.4*dpr; path(p.pts); ctx.stroke();
-      const x0 = p.x-p.r*1.12, y0 = p.y-p.r*1.12, sz = p.r*2.24;
-      ctx.strokeStyle = rgba(p.col, .5*a); ctx.lineWidth = 1*dpr; ctx.setLineDash([3*dpr, 3*dpr]); ctx.strokeRect(x0, y0, sz, sz); ctx.setLineDash([]);
-      const label = (p.conf*100).toFixed(1) + '%';
-      ctx.font = `500 ${9.5*dpr}px "JetBrains Mono", monospace`;
-      const tw = ctx.measureText(label).width + 8*dpr;
-      ctx.fillStyle = `rgba(0,0,0,${.75*a})`; ctx.fillRect(x0, y0-14*dpr, tw, 13*dpr);
-      ctx.fillStyle = rgba(p.col, a); ctx.fillText(label, x0+4*dpr, y0-4*dpr);
+      ctx.fillStyle = rgba(p.col, .3*p.det); path(p.pts); ctx.fill();
+      ctx.strokeStyle = rgba(p.col, .95*p.det); ctx.lineWidth = 1.2*dpr; path(p.pts); ctx.stroke();
+      const x0 = p.x-p.r*1.15, y0 = p.y-p.r*1.15, sz = p.r*2.3;
+      ctx.strokeStyle = rgba(p.col, .5*p.det); ctx.lineWidth = .8*dpr; ctx.setLineDash([2*dpr, 2*dpr]); ctx.strokeRect(x0, y0, sz, sz); ctx.setLineDash([]);
     });
     if (scanY < H){
-      const lg = ctx.createLinearGradient(0, scanY-50*dpr, 0, scanY);
-      lg.addColorStop(0, 'rgba(77,171,247,0)'); lg.addColorStop(1, 'rgba(77,171,247,.18)');
-      ctx.fillStyle = lg; ctx.fillRect(0, scanY-50*dpr, W, 50*dpr);
-      ctx.fillStyle = 'rgba(77,171,247,.95)'; ctx.fillRect(0, scanY, W, 1.2*dpr);
+      const lg = ctx.createLinearGradient(0, scanY-30*dpr, 0, scanY);
+      lg.addColorStop(0, 'rgba(77,171,247,0)'); lg.addColorStop(1, 'rgba(77,171,247,.2)');
+      ctx.fillStyle = lg; ctx.fillRect(0, scanY-30*dpr, W, 30*dpr);
+      ctx.fillStyle = 'rgba(77,171,247,.95)'; ctx.fillRect(0, scanY, W, dpr);
     }
-    hudN.textContent = det;
-    hudCD.textContent = det ? (2*rSum/det/dpr*0.21).toFixed(2) + ' nm' : '–';
-    hudConf.textContent = det ? (cSum/det).toFixed(3) : '–';
     if (scanY > H*2.2){ cycle++; layout(); scanY = 0; }
     if (!reduce && running) requestAnimationFrame(draw);
   }
@@ -701,7 +387,8 @@ plan = <span class="f">llm.plan</span>(question, schema=<span class="s">Evidence
     if (running && !was && !reduce) requestAnimationFrame(draw);
   }));
   visObs.observe(cv);
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); if (reduce) draw(); }, 150); });
+  let rt;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); if (reduce) draw(); }, 150); });
   draw();
 }
 </script>
