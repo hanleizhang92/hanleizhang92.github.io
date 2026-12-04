@@ -85,9 +85,6 @@ ul.plain{padding-left:20px;color:var(--ink-2)}
 ul.plain li{margin:6px 0}
 ul.plain li::marker{color:#b1b8c0}
 
-.news{list-style:none}
-.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:6px 0;color:var(--ink-2)}
-.news .d{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* project / publication entries */
 .entry{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--rule)}
@@ -96,7 +93,8 @@ ul.plain li::marker{color:#b1b8c0}
 .thumb.dark{background:#111418;border-color:#2a2f36}
 .thumb canvas,.thumb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.lab{margin-bottom:4px}
+.lab{margin-bottom:4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.hon{font-size:12.5px;color:var(--muted)}
 .badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:4px;line-height:1.6}
 .badge.prod{background:var(--green-soft);color:var(--green)}
 .badge.ip{background:var(--blue-soft);color:#0550ae}
@@ -131,8 +129,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
   .avatar{width:136px;height:136px}
   .entry{grid-template-columns:1fr;gap:12px}
   .thumb{max-width:360px}
-  .news li{grid-template-columns:1fr;gap:0}
-  .skills{grid-template-columns:1fr;gap:0}
+    .skills{grid-template-columns:1fr;gap:0}
   .skills dd{margin-bottom:8px}
   .cv li{grid-template-columns:1fr;gap:0}
 }
@@ -158,11 +155,10 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
   <nav class="toc" aria-label="On this page">
     <div class="toc-h">On this page</div>
     <a href="#about"><span class="n">01</span>About</a>
-    <a href="#news"><span class="n">02</span>News</a>
-    <a href="#projects"><span class="n">03</span>Projects</a>
-    <a href="#publications"><span class="n">04</span>Publications</a>
-    <a href="#skills"><span class="n">05</span>Skills</a>
-    <a href="#experience"><span class="n">06</span>Experience</a>
+    <a href="#projects"><span class="n">02</span>Projects</a>
+    <a href="#publications"><span class="n">03</span>Publications</a>
+    <a href="#skills"><span class="n">04</span>Skills</a>
+    <a href="#experience"><span class="n">05</span>Experience</a>
   </nav>
 </aside>
 
@@ -183,24 +179,13 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
     </ul>
   </section>
 
-  <section id="news">
-    <h2>News</h2>
-    <ul class="news">
-      <li><span class="d">[May 2026]</span><span>Launched an AI SPC assistant in production: natural-language analysis and control charts over 400+ measurement files.</span></li>
-      <li><span class="d">[2026]</span><span>Presented AI agents for process simulation and physics-informed AI at Innovation Bazaar.</span></li>
-      <li><span class="d">[2025]</span><span>AGIM nominated for the FY25 Sandisk Innovation Award (AI/ML) and presented at Innovation Bazaar.</span></li>
-      <li><span class="d">[Sep 2024]</span><span>Posted a paper on deep-learning recognition of noisy STEM images on <a href="https://arxiv.org/abs/2409.16637" target="_blank" rel="noopener">arXiv</a>.</span></li>
-      <li><span class="d">[Aug 2024]</span><span>Joined Advanced Memory Development at Sandisk (then Western Digital).</span></li>
-    </ul>
-  </section>
-
   <section id="projects">
     <h2>Selected Projects</h2>
 
     <div class="entry">
       <div class="thumb dark"><canvas id="seg" aria-label="Animated segmentation of particles in a noisy image"></canvas></div>
       <div>
-        <div class="lab"><span class="badge prod">Production</span></div><h3>AGIM: AI-guided imaging metrology platform</h3>
+        <div class="lab"><span class="badge prod">Production</span><span class="hon">FY25 Innovation Award nominee · Innovation Bazaar 2025</span></div><h3>AGIM: AI-guided imaging metrology platform</h3>
         <p class="desc">Built end to end: instance segmentation (Detectron2, YOLO, SAM), measurement algorithms, a 24/7 inference service, standalone executables and a Streamlit app.</p>
         <div class="kv"><span><b>&lt;0.01 s</b>/image, from 5&ndash;10 min</span><span><b>&lt;0.5 nm</b> error vs. 2&ndash;3 nm manual</span><span><b>&minus;90%</b> cost</span><span><b>200+</b> wafers</span></div>
       </div>
@@ -218,7 +203,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
         </svg>
       </div>
       <div>
-        <div class="lab"><span class="badge ip">Invention disclosure</span></div><h3>Automated augmentation search for small-data vision</h3>
+        <div class="lab"><span class="badge ip">Invention disclosure</span><span class="hon">Innovation Bazaar 2026</span></div><h3>Automated augmentation search for small-data vision</h3>
         <p class="desc">Trains and ranks 121 Mask R-CNN models automatically from about 20 labeled images. Integrated Gradients and a surrogate MLP explain which augmentations drive accuracy.</p>
         <div class="kv"><span><b>&minus;46%</b> measurement error</span><span><b>0.59 nm</b> MAE</span><span><b>r = 0.993</b> vs. ground truth</span></div>
       </div>
@@ -242,7 +227,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
         </svg>
       </div>
       <div>
-        <div class="lab"><span class="badge ip">Invention disclosure</span></div><h3>Multi-agent system for process prediction</h3>
+        <div class="lab"><span class="badge ip">Invention disclosure</span><span class="hon">Innovation Bazaar 2026</span></div><h3>Multi-agent system for process prediction</h3>
         <p class="desc">Five agents run simulation sweeps across commercial simulators, learn the gap between simulation and experiment, and recommend recipes with calibrated uncertainty.</p>
         <div class="kv"><span>Projected <b>50%+</b> fewer experimental wafers</span></div>
       </div>
@@ -283,7 +268,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
         </svg>
       </div>
       <div>
-        <div class="lab"><span class="badge prod">Production</span></div><h3>AI SPC assistant</h3>
+        <div class="lab"><span class="badge prod">Production</span><span class="hon">Launched May 2026</span></div><h3>AI SPC assistant</h3>
         <p class="desc">A chat assistant for engineering data: natural-language filtering, SPC and Cpk, and interactive control charts, grounded strictly in source data.</p>
         <div class="kv"><span><b>29</b> lots</span><span><b>423</b> files</span><span><b>258+</b> visits since launch</span></div>
       </div>
@@ -295,7 +280,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
     <div class="entry">
       <div class="thumb"><img src="images/set_1.png" alt="Instance segmentation of particles in noisy STEM images" loading="lazy" width="1600" height="1000"></div>
       <div>
-        <div class="lab"><span class="badge pub">arXiv</span></div><h3><a href="https://arxiv.org/abs/2409.16637" target="_blank" rel="noopener">Deep-Learning Recognition of Scanning Transmission Electron Microscopy: Quantifying and Mitigating the Influence of Gaussian Noises</a></h3>
+        <div class="lab"><span class="badge pub">arXiv</span><span class="hon">September 2024</span></div><h3><a href="https://arxiv.org/abs/2409.16637" target="_blank" rel="noopener">Deep-Learning Recognition of Scanning Transmission Electron Microscopy: Quantifying and Mitigating the Influence of Gaussian Noises</a></h3>
         <div class="au"><b>Hanlei Zhang</b>, Jincheng Bai, Xiabo Chen, Can Li, Chuanjian Zhong, Jiye Fang, Guangwen Zhou</div>
         <div class="ven">arXiv:2409.16637, 2024</div>
       </div>
