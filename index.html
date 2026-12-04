@@ -43,16 +43,21 @@ b,strong{font-weight:600}
 .avatar{width:168px;height:168px;border-radius:50%;margin:0 auto 22px;object-fit:cover;border:1px solid var(--rule);background:var(--tint)}
 .side h1{font-size:25px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .side .role{margin-top:8px;font-size:15.5px;color:var(--ink)}
-.side .focus{font-size:14px;color:var(--muted);margin-top:2px}
+.side .focus{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.side .focus span{font-size:12.5px;color:var(--ink-2);background:var(--tint);border:1px solid var(--rule);padding:2px 10px;border-radius:999px;white-space:nowrap}
 .side .org{font-size:14.5px;color:var(--ink-2);margin-top:12px;line-height:1.5}
 .side .mail{display:inline-block;margin-top:12px;font-size:14px}
 .icons{display:flex;justify-content:center;gap:10px;margin-top:18px}
 .icons a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule);color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
 .icons a:hover{background:var(--tint);color:var(--blue);border-color:#c9d1d9;text-decoration:none}
 .icons svg{width:17px;height:17px}
-.side nav{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:4px;font-size:14px}
-.side nav a{color:var(--muted)}
-.side nav a:hover{color:var(--blue)}
+.toc{margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);text-align:left}
+.toc-h{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 14px}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 14px;border-left:2px solid var(--rule);color:var(--ink-2);font-size:14.5px;font-weight:500;transition:color .15s,border-color .15s,background .15s}
+.toc a:hover{color:var(--ink);border-left-color:#8c959f;background:var(--tint);text-decoration:none}
+.toc a.active{color:var(--blue);border-left-color:var(--blue);background:linear-gradient(90deg,#eef5ff,rgba(238,245,255,0))}
+.toc a .n{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;width:16px}
+.toc a.active .n{color:var(--blue)}
 
 /* ---- main ---- */
 main section{margin-bottom:44px}
@@ -103,7 +108,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
 @media (max-width:860px){
   .page{grid-template-columns:1fr;gap:36px;padding-top:40px}
   .side{position:static}
-  .side nav{display:none}
+  .toc{display:none}
 }
 @media (max-width:560px){
   .page{padding:32px 20px 40px}
@@ -126,7 +131,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
   <img class="avatar" src="images/avatar.jpg" alt="Hanlei Zhang" width="400" height="400">
   <h1>Hanlei Zhang, Ph.D.</h1>
   <div class="role">AI / ML Engineer</div>
-  <div class="focus">LLM Agents · Production ML Systems<br>Computer Vision</div>
+  <div class="focus"><span>LLM Agents</span><span>Production ML Systems</span><span>Computer Vision</span><span>Memory Technology</span></div>
   <div class="org">Staff Engineer, Sandisk<br>San Francisco Bay Area</div>
   <div class="icons">
     <a href="https://scholar.google.com/citations?user=nZpBEMcAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-6 9.18v3.5C6 18 8.69 20 12 20s6-2 6-4.32v-3.5L12 15.5l-6-3.32z"/></svg></a>
@@ -134,8 +139,14 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
     <a href="https://www.linkedin.com/in/hanleiz/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
     <a href="mailto:hanleizhang92@gmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
   </div>
-  <nav aria-label="Sections">
-    <a href="#about">About</a><a href="#news">News</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+  <nav class="toc" aria-label="On this page">
+    <div class="toc-h">On this page</div>
+    <a href="#about"><span class="n">01</span>About</a>
+    <a href="#news"><span class="n">02</span>News</a>
+    <a href="#projects"><span class="n">03</span>Projects</a>
+    <a href="#publications"><span class="n">04</span>Publications</a>
+    <a href="#skills"><span class="n">05</span>Skills</a>
+    <a href="#experience"><span class="n">06</span>Experience</a>
   </nav>
 </aside>
 
@@ -308,6 +319,18 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
 <script>
 {
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* highlight the section in view */
+  const links = [...document.querySelectorAll('.toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const spy = () => {
+    const y = window.scrollY + 120;
+    let k = 0;
+    secs.forEach((sec, i) => { if (sec && sec.offsetTop <= y) k = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) k = secs.length - 1;
+    links.forEach((a, i) => a.classList.toggle('active', i === k));
+  };
+  window.addEventListener('scroll', spy, {passive:true}); spy();
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* live segmentation thumbnail */
