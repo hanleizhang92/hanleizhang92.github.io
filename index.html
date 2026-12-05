@@ -118,8 +118,10 @@ ul.plain li::marker{color:#b1b8c0}
 .cv{list-style:none}
 .cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:7px 0;color:var(--ink-2)}
 .cv li b{color:var(--ink)}
+.cv li>span:first-child{text-wrap:balance}
 .cv .y{color:var(--muted);font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cv .d{grid-column:1/-1;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.cv .d{grid-column:1/-1;font-size:14.5px;line-height:1.55;color:var(--muted);position:relative;padding-left:16px}
+.cv .d::before{content:"\2022";position:absolute;left:3px;top:0}
 .cv li:has(.d){padding:9px 0}
 
 footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -310,10 +312,11 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
     <ul class="cv">
       <li><span><b>M.S. in Computer Science</b>, Arizona State University</span><span class="y">2025 &ndash; 2027 (expected)</span>
         <span class="d">Distributed&nbsp;systems &middot; Data&nbsp;processing&nbsp;at&nbsp;scale &middot; Software&nbsp;design&nbsp;and&nbsp;quality &middot; Applied&nbsp;cryptography</span>
-        <span class="d">Course project: a replicated bank service built from scratch in Python and gRPC, with Lamport clocks and client-centric consistency.</span></li>
-      <li><span><b>Ph.D. in Materials Science and Engineering</b>, Binghamton University (SUNY)</span><span class="y">2015 &ndash; 2019</span>
-        <span class="d">TEM image analysis with automated segmentation and batch processing in Python.</span>
-        <span class="d">Advised by Prof. Guangwen Zhou and Nobel laureate Prof. M. Stanley Whittingham.</span></li>
+        <span class="d">Course project: a replicated bank service built from scratch in Python and gRPC, with Lamport clocks and client-centric consistency</span></li>
+      <li><span><b>Ph.D. in Materials Science and Engineering</b>, State University of New York at Binghamton</span><span class="y">2015 &ndash; 2019</span>
+        <span class="d">Automated data pipelines in Python for batch processing</span>
+        <span class="d">Object recognition and segmentation in noisy scientific data</span>
+        <span class="d">Advised by Prof. Guangwen Zhou and Nobel laureate Prof. M. Stanley Whittingham</span></li>
     </ul>
   </section>
 </main>
