@@ -289,7 +289,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
         <div class="ven">arXiv:2409.16637, 2024</div>
       </div>
     </div>
-    <p class="more">Full publication record: 2,500+ citations and an h-index of 21 on <a href="https://scholar.google.com/citations?user=nZpBEMcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+    <p class="more">Full publication record: <span id="sch-cites">2,570+</span> citations and an h-index of <span id="sch-h">21</span> on <a href="https://scholar.google.com/citations?user=nZpBEMcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
   </section>
 
   <section id="skills">
@@ -327,6 +327,21 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-s
 <script>
 {
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* Scholar numbers: refreshed weekly by .github/workflows/scholar.yml */
+  const schSrc = ['https://raw.githubusercontent.com/hanleizhang92/hanleizhang92.github.io/main/data/scholar.json', 'data/scholar.json'];
+  const loadScholar = (i = 0) => {
+    if (i >= schSrc.length) return;
+    fetch(schSrc[i], {cache: 'no-cache'})
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        if (!(d.citations > 0 && d.hindex > 0)) return Promise.reject();
+        document.getElementById('sch-cites').textContent = d.citations.toLocaleString('en-US') + '+';
+        document.getElementById('sch-h').textContent = d.hindex;
+      })
+      .catch(() => loadScholar(i + 1));
+  };
+  loadScholar();
 
   /* highlight the section in view */
   const links = [...document.querySelectorAll('.toc a')];
